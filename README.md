@@ -13,13 +13,8 @@ fan-excitement trends, and athlete "star power".
 3. **Analyse** – team win %, titles, scoring & six trends, toss impact, phase run-rates, top players, venues
 4. **Visualise** – `output/dashboard.html` + CSVs in `output/` for Power BI/Tableau
 
-## Run it
-```
-pip install pandas
-python analysis.py        # creates output/ (CSV tables + dashboard.html)
-```
 
-## Findings (computed in the script)
+## Findings
 - Avg first-innings score rose from 161 (2008) to 171 (2022); sixes per match from 10.7 to 14.4
 - Toss winners won only 51.7% of matches: the toss is not decisive
 - 80% of captains chose to field first in 2022 (vs 55% in 2008)

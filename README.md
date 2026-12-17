@@ -17,12 +17,12 @@ Power BI / Tableau ready: every table is exported as a clean CSV
 Interactive dashboard: 8 charts with KPI tiles and auto-generated key insights
 
 ## Key Findings
-Average first-innings score rose from 161 (2008) to 171 (2022)
-Sixes per match grew from 10.7 to 14.4
-Toss winners won only 51.7% of matches, so the toss is not decisive
-80% of toss winners chose to field first in 2022 (vs 55% in 2008)
-Death overs (16–20) score 9.82 runs/over vs 7.66 in the Powerplay
-Mumbai Indians lead with 5 titles; Chennai Super Kings have the best win rate among established teams (58.2%, 100+ matches)
+Average first-innings score rose from 161 (2008) to 171 (2022).
+Sixes per match grew from 10.7 to 14.4.
+Toss winners won only 51.7% of matches, so the toss is not decisive.
+80% of toss winners chose to field first in 2022 (vs 55% in 2008).
+Death overs (16–20) score 9.82 runs/over vs 7.66 in the Powerplay.
+Mumbai Indians lead with 5 titles; Chennai Super Kings have the best win rate among established teams (58.2%, 100+ matches).
 
 ## Prerequisites
 Python 3.9 or higher (download). On Windows, tick "Add Python to PATH" during installation

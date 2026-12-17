@@ -26,7 +26,4 @@ python analysis.py        # creates output/ (CSV tables + dashboard.html)
 - Death overs score 9.82 runs/over vs 7.66 in the powerplay
 - Mumbai Indians lead with 5 titles; CSK have the best win rate among established teams
 
-## Next steps (do these yourself to make it yours)
-- Rebuild the dashboard in **Power BI** using the CSVs in `output/` (this is the strongest résumé signal for the PUMA role)
-- Add a 1-page "marketing insights" report and a short slide deck
-- Extend: player-level brand shortlist, season filter, sponsor-visibility analysis
+

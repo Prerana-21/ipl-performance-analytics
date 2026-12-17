@@ -54,19 +54,29 @@ The death overs (16-20) score at 9.82 runs/over vs 7.66 in the powerplay: peak e
 
 ## Project Structure
 ipl-performance-analytics/
+
 ├── analysis.py                # Full pipeline: collect → clean → analyse → export
+
 ├── dashboard_template.html    # Dashboard design (Chart.js)
+
 ├── index.html                 # Published dashboard (GitHub Pages)
+
 ├── README.md
 ├── data/                      # Created on first run (raw IPL files)
+
 └── output/                    # Created on run: CSV tables + dashboard.html
 
 ## Tech Stack
 1.Language-	Python
+
 2.Data analysis-	Pandas
+
 3.Visualisation-	Chart.js, HTML, CSS, JavaScript
+
 4.BI-ready exports-	CSV (for Power BI / Tableau)
+
 5.Hosting-	GitHub Pages
+
 6.Version control-	Git, GitHub
 
 

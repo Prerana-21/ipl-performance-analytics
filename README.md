@@ -37,6 +37,9 @@ Death overs (16–20) score 9.82 runs/over vs 7.66 in the Powerplay.
 
 Mumbai Indians lead with 5 titles; Chennai Super Kings have the best win rate among established teams (58.2%, 100+ matches).
 
+## Live Dashboard Link
+https://prerana-21.github.io/ipl-performance-analytics/
+
 ## Prerequisites
 Python 3.9 or higher (download). 
 On Windows, tick "Add Python to PATH" during installation

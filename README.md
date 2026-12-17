@@ -6,15 +6,15 @@ A Python data analytics project that turns 950 IPL matches and 225,000+ ball-by-
 Sports brands and marketing teams need to know which teams are winning, what excites fans, and which athletes stand out. This project answers those questions with data: from raw match files to clean tables and a dashboard that anyone can read.
 
 ## Features
-## Data cleaning: merged renamed franchises (e.g. Delhi Daredevils → Delhi Capitals, Kings XI Punjab → Punjab Kings), standardised season labels, removed super-over innings
-## Team benchmarking: win % and titles for the current 10 franchises (with a minimum-matches filter so small samples don't mislead)
-## Fan-excitement trends: average first-innings score and sixes per match, season by season
-## Toss impact: does winning the toss really decide the match?
-## Match phases: runs per over in Powerplay, Middle and Death overs
-## Star power: top run scorers (strike rate included) and Player-of-the-Match leaders, useful for athlete-marketing shortlists
-## Venue analysis: highest-scoring grounds
-## Power BI / Tableau ready: every table is exported as a clean CSV
-## Interactive dashboard: 8 charts with KPI tiles and auto-generated key insights
+Data cleaning: merged renamed franchises (e.g. Delhi Daredevils → Delhi Capitals, Kings XI Punjab → Punjab Kings), standardised season labels, removed super-over innings
+Team benchmarking: win % and titles for the current 10 franchises (with a minimum-matches filter so small samples don't mislead)
+Fan-excitement trends: average first-innings score and sixes per match, season by season
+Toss impact: does winning the toss really decide the match?
+Match phases: runs per over in Powerplay, Middle and Death overs
+Star power: top run scorers (strike rate included) and Player-of-the-Match leaders, useful for athlete-marketing shortlists
+Venue analysis: highest-scoring grounds
+Power BI / Tableau ready: every table is exported as a clean CSV
+Interactive dashboard: 8 charts with KPI tiles and auto-generated key insights
 
 ## Key Findings
 Average first-innings score rose from 161 (2008) to 171 (2022)

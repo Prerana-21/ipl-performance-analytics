@@ -7,25 +7,39 @@ Sports brands and marketing teams need to know which teams are winning, what exc
 
 ## Features
 Data cleaning: merged renamed franchises (e.g. Delhi Daredevils → Delhi Capitals, Kings XI Punjab → Punjab Kings), standardised season labels, removed super-over innings
+
 Team benchmarking: win % and titles for the current 10 franchises (with a minimum-matches filter so small samples don't mislead)
+
 Fan-excitement trends: average first-innings score and sixes per match, season by season
+
 Toss impact: does winning the toss really decide the match?
+
 Match phases: runs per over in Powerplay, Middle and Death overs
+
 Star power: top run scorers (strike rate included) and Player-of-the-Match leaders, useful for athlete-marketing shortlists
+
 Venue analysis: highest-scoring grounds
+
 Power BI / Tableau ready: every table is exported as a clean CSV
+
 Interactive dashboard: 8 charts with KPI tiles and auto-generated key insights
 
 ## Key Findings
 Average first-innings score rose from 161 (2008) to 171 (2022).
+
 Sixes per match grew from 10.7 to 14.4.
+
 Toss winners won only 51.7% of matches, so the toss is not decisive.
+
 80% of toss winners chose to field first in 2022 (vs 55% in 2008).
+
 Death overs (16–20) score 9.82 runs/over vs 7.66 in the Powerplay.
+
 Mumbai Indians lead with 5 titles; Chennai Super Kings have the best win rate among established teams (58.2%, 100+ matches).
 
 ## Prerequisites
-Python 3.9 or higher (download). On Windows, tick "Add Python to PATH" during installation
+Python 3.9 or higher (download). 
+On Windows, tick "Add Python to PATH" during installation
 pandas library (installed in the steps below)
 An internet connection (the script downloads the dataset the first time, and the dashboard loads Chart.js online)
 Any modern web browser (Chrome, Edge, Firefox)

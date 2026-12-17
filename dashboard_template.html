@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IPL Performance &amp; Fan-Engagement Dashboard (2008–2022)</title>
+<meta name="claude:search" content="Interactive sports analytics dashboard of the Indian Premier League cricket, 2008 to 2022, built from ball-by-ball data. Shows team win rates, scoring and six-hitting trends, toss impact, powerplay versus death-over run rates, top players and venues, plus key insights. Similar to a Power BI or Tableau sports dashboard.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#14181f;--muted:#5b6573;--line:#e3e6ea;--accent:#e4002b;--c2:#1f3a5f;--c3:#f5a623;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#181e26;--text:#edf0f4;--muted:#9aa5b4;--line:#2a323d;--accent:#ff4d6a;--c2:#6fa0e0;--c3:#f5b84a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1318;--card:#181e26;--text:#edf0f4;--muted:#9aa5b4;--line:#2a323d;--accent:#ff4d6a;--c2:#6fa0e0;--c3:#f5b84a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 18px;font-size:.92rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:1.5rem;color:var(--accent)}.kpi span{color:var(--muted);font-size:.8rem}
+.ins{margin:0 0 16px;padding-left:18px}.ins li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}
+.card h2{font-size:1rem;margin:0 0 2px}.card p{margin:0 0 10px;color:var(--muted);font-size:.8rem}
+.box{position:relative;height:260px}
+footer{margin-top:20px;color:var(--muted);font-size:.78rem}
+</style>
+</head>
+<body>
+<main>
+<h1>🏏 IPL Performance &amp; Fan-Engagement Dashboard</h1>
+<p class="sub">Ball-by-ball analysis of every IPL season 2008–2022 · Python (Pandas) → clean tables → dashboard</p>
+<div class="kpis" id="kpis"></div>
+<div class="card" style="margin-bottom:14px"><h2>Key insights</h2><ul class="ins" id="ins"></ul></div>
+<div class="grid">
+ <div class="card"><h2>Scoring trend</h2><p>Average first-innings score per season</p><div class="box"><canvas id="c1"></canvas></div></div>
+ <div class="card"><h2>Fan excitement: sixes per match</h2><p>Boundary hitting drives highlights and engagement</p><div class="box"><canvas id="c2"></canvas></div></div>
+ <div class="card"><h2>Team benchmarking</h2><p>Win % across all seasons (current 10 franchises)</p><div class="box"><canvas id="c3"></canvas></div></div>
+ <div class="card"><h2>Toss decision trend</h2><p>% of toss winners choosing to field first</p><div class="box"><canvas id="c4"></canvas></div></div>
+ <div class="card"><h2>Match phases</h2><p>Runs per over by phase of the innings</p><div class="box"><canvas id="c5"></canvas></div></div>
+ <div class="card"><h2>Star power: top run scorers</h2><p>Athlete-marketing shortlist (min. 1,000 balls faced)</p><div class="box"><canvas id="c6"></canvas></div></div>
+ <div class="card"><h2>Most Player-of-the-Match awards</h2><p>Consistent match-winners</p><div class="box"><canvas id="c7"></canvas></div></div>
+ <div class="card"><h2>Highest-scoring venues</h2><p>Average first-innings score (min. 20 matches)</p><div class="box"><canvas id="c8"></canvas></div></div>
+</div>
+<footer>Source: public IPL ball-by-ball dataset (Cricsheet-derived). Franchise renames merged (e.g. Delhi Daredevils → Delhi Capitals).</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const D=__DATA__;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const K=D.kpi,fmt=n=>n.toLocaleString("en-IN");
+document.getElementById("kpis").innerHTML=[[fmt(K.matches),"Matches"],[K.seasons,"Seasons"],[fmt(K.balls),"Deliveries analysed"],[fmt(K.sixes),"Sixes hit"],[K.toss+"%","Toss winner wins match"],[K.chase+"%","Matches won chasing"]].map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+document.getElementById("ins").innerHTML=D.insights.map(t=>`<li>${t}</li>`).join("");
+const charts=[];
+function mk(id,type,labels,sets,opt={}){
+  const col=[css("--accent"),css("--c2"),css("--c3")];
+  const c=new Chart(document.getElementById(id),{type,data:{labels,datasets:sets.map((s,i)=>({...s,backgroundColor:col[i],borderColor:col[i],tension:.3,pointRadius:type==="line"?2:0,borderRadius:4}))},
+   options:{responsive:true,maintainAspectRatio:false,indexAxis:opt.h?"y":"x",plugins:{legend:{display:sets.length>1,labels:{color:css("--text")}}},
+   scales:{x:{ticks:{color:css("--muted")},grid:{color:css("--line")},...(opt.x||{})},y:{ticks:{color:css("--muted")},grid:{color:css("--line")},...(opt.y||{})}}}});
+  charts.push(c);
+}
+const S=D.season,Y=S.Year;
+function draw(){
+ charts.forEach(c=>c.destroy());charts.length=0;
+ mk("c1","line",Y,[{label:"Avg 1st innings score",data:S.AvgFirstInnings}],{y:{beginAtZero:false}});
+ mk("c2","bar",Y,[{label:"Sixes per match",data:S.SixesPerMatch}]);
+ mk("c3","bar",D.team.Team,[{label:"Win %",data:D.team.WinPct}],{h:true,x:{min:30}});
+ mk("c4","line",Y,[{label:"Field first %",data:S.FieldFirstPct}],{y:{min:0,max:100}});
+ mk("c5","bar",D.phase.phase,[{label:"Runs per over",data:D.phase.RunRate}],{y:{beginAtZero:true}});
+ mk("c6","bar",D.bat.batter,[{label:"Career runs",data:D.bat.Runs}],{h:true});
+ mk("c7","bar",D.potm.Player,[{label:"Awards",data:D.potm.Awards}],{h:true});
+ mk("c8","bar",D.venue.Venue.map(v=>v.split(",")[0]),[{label:"Avg score",data:D.venue.AvgScore}],{h:true,x:{min:140}});
+}
+draw();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",draw);
+</script>
+</body>
+</html>
